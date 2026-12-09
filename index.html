@@ -151,25 +151,60 @@ body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-eve
 <script>
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbziH1yt1rA5HcCA6ssDPuDao2vgcyw2veW-LPsxzphXimgrpfIRBRqnJJ2FNgGYVWPTiw/exec';
 const YEARS = ['1st Year (JR1)','2nd Year (JR2)','3rd Year (JR3)','Senior Resident (SR)','Intern / Other'];
-const state = {init:null, qr:null, qrUrl:'', current:null};
+const state = {init:null, initPromise:null, pending:null, submitting:false, qr:null, qrUrl:'', current:null};
 const $ = id => document.getElementById(id);
-function uuid(){return 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'.replace(/x/g,()=>Math.floor(Math.random()*16).toString(16));}
+function uuid(){return Array.from(crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('');}
 function sanitizePhone(v){return (v||'').replace(/[^\d+]/g,'');}
 function validPhone(v){return /^\+?\d{10,15}$/.test(v);}
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 function setMsg(type,text){const m=$('msg');m.className='msg show '+type;m.textContent=text;}
 function clearMsg(){$('msg').className='msg';$('msg').textContent='';}
 function disableForm(flag){[...$('regForm').querySelectorAll('input,select,button')].forEach(el=>el.disabled=flag);}
-function jsonp(params){return new Promise((resolve,reject)=>{const cb='orthoCb_'+uuid();const url=new URL(ENDPOINT);Object.entries({...params,callback:cb}).forEach(([k,v])=>url.searchParams.set(k,v));const s=document.createElement('script');let t;const done=()=>{clearTimeout(t);delete window[cb];s.remove();};window[cb]=data=>{done();resolve(data);};s.onerror=()=>{done();reject(new Error('Request failed'));};t=setTimeout(()=>{done();reject(new Error('Timeout'));},15000);s.src=url.href;document.head.appendChild(s);});}
-async function fetchInit(){if(state.init&&Date.now()-state.init.localTime<8*60*1000)return state.init;const res=await jsonp({action:'init'});if(!res||!res.ok||!res.nonce)throw new Error('Init failed');state.init={nonce:res.nonce,issuedAt:res.issuedAt,localTime:Date.now()};return state.init;}
-async function submitRegistration(payload){return await jsonp({action:'submit',id:payload.id,timestamp:payload.timestamp,name:payload.name,college:payload.college,year:payload.year,phone:payload.phone,email:payload.email,honeypot:payload.honeypot,nonce:payload.nonce,issuedAt:payload.issuedAt,elapsedMs:String(payload.elapsedMs)});}
+function jsonp(params){return new Promise((resolve,reject)=>{const cb='orthoCb_'+uuid();const url=new URL(ENDPOINT);Object.entries({...params,callback:cb}).forEach(([k,v])=>url.searchParams.set(k,v));const script=document.createElement('script');let timer;const done=()=>{clearTimeout(timer);delete window[cb];script.remove();};window[cb]=data=>{done();resolve(data);};script.onerror=()=>{done();reject(new Error('API response blocked or unavailable.'));};timer=setTimeout(()=>{done();reject(new Error('API response timed out.'));},10000);script.src=url.href;document.head.appendChild(script);});}
+async function readApi(params){
+  const url=new URL(ENDPOINT); Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);
+  try {const response=await fetch(url,{mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);return await response.json();}
+  catch(e) {return await jsonp(params);} finally {clearTimeout(timer);}
+}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function fetchInit(){
+  if(state.init && Date.now()-state.init.localTime<8*60*1000)return state.init;
+  if(!state.initPromise){state.initPromise=(async()=>{const res=await readApi({action:'init'});if(!res?.ok||!res.nonce||!res.issuedAt)throw Error('Registration service could not start a session.');state.init={nonce:res.nonce,issuedAt:res.issuedAt,localTime:Date.now()};return state.init;})().finally(()=>{state.initPromise=null;});}
+  return state.initPromise;
+}
+async function submitRegistration(payload){
+  // A previous attempt may have saved successfully even if the response was lost.
+  const receipt=()=>readApi({action:'receipt',id:payload.id,ts:payload.timestamp});
+  try {const prior=await receipt();if(prior?.ok&&prior.saved&&prior.token)return prior;} catch(e){}
+  const init=await fetchInit(); await sleep(Math.max(0,1600-(Date.now()-init.localTime)));
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),25000);
+  try {await fetch(ENDPOINT,{method:'POST',mode:'no-cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...payload,nonce:init.nonce,issuedAt:init.issuedAt,elapsedMs:Date.now()-init.localTime}),signal:controller.signal});}catch(e){}finally{clearTimeout(timer);state.init=null;}
+  for(let i=0;i<5;i++){if(i)await sleep(1500);try {const r=await receipt();if(r?.ok&&r.saved&&r.token)return r;}catch(e){}}
+  throw Error('Registration could not be confirmed. Retry with the same details, or contact the organizer.');
+}
 function fillPass(data,token){state.current=data;state.qrUrl=`${ENDPOINT}?action=access&token=${encodeURIComponent(token)}`;$('dName').textContent=data.name;$('dCollege').textContent=data.college;$('dYear').textContent=data.year;$('dPhone').textContent=data.phone;$('dEmail').textContent=data.email;$('formCard').style.display='none';$('passCard').classList.add('show');$('passCard').scrollIntoView({behavior:'smooth',block:'start'});drawQr();}
 function drawQr(){const holder=$('qrHolder');holder.innerHTML='';state.qr=new QRCode(holder,{text:state.qrUrl,width:248,height:248,colorDark:$('qrColor').value,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
-$('regForm').addEventListener('submit',async e=>{e.preventDefault();clearMsg();const name=$('name').value.trim();const college=$('college').value.trim();const year=$('year').value;const phone=sanitizePhone($('phone').value.trim());const email=$('email').value.trim();const website=$('website').value.trim();$('phone').value=phone;if(!name||!college||!year||!phone||!email)return setMsg('error','Please fill all required fields.');if(!YEARS.includes(year))return setMsg('error','Please select a valid residency year.');if(!validPhone(phone))return setMsg('error','Please enter a valid phone number.');if(!validEmail(email))return setMsg('error','Please enter a valid email address.');try{disableForm(true);$('submitBtn').textContent='Verifying...';setMsg('info','Checking your registration...');const init=await fetchInit();const payload={id:uuid(),timestamp:new Date().toISOString(),name,college,year,phone,email,honeypot:website,nonce:init.nonce,issuedAt:init.issuedAt,elapsedMs:Date.now()-init.localTime};const res=await submitRegistration(payload);if(!res||!res.ok||!res.saved||!res.token)throw new Error(res&&res.error?res.error:'No receipt');setMsg('success','Registration confirmed.');fillPass(payload,res.token);}catch(err){setMsg('error', err && err.message ? err.message : 'Could not verify registration right now. Please try again.');state.init=null;}finally{disableForm(false);$('submitBtn').textContent='Get QR Pass';}});
+$('regForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(state.submitting)return;clearMsg();
+  const name=$('name').value.trim(),college=$('college').value.trim(),year=$('year').value,phone=sanitizePhone($('phone').value.trim()),email=$('email').value.trim(),honeypot=$('website').value.trim();
+  $('phone').value=phone;
+  if(!name||!college||!year||!phone||!email)return setMsg('error','Please fill all required fields.');
+  if(!YEARS.includes(year))return setMsg('error','Please select a valid residency year.');
+  if(!validPhone(phone))return setMsg('error','Please enter a valid phone number.');
+  if(!validEmail(email))return setMsg('error','Please enter a valid email address.');
+  const values={name,college,year,phone,email,honeypot};
+  const key=JSON.stringify(values);
+  if(!state.pending||state.pending.key!==key)state.pending={key,payload:{id:uuid(),timestamp:new Date().toISOString(),...values}};
+  const payload=state.pending.payload;
+  try {state.submitting=true;disableForm(true);$('submitBtn').textContent='Verifying…';setMsg('info','Checking your registration…');
+    const res=await submitRegistration(payload);fillPass(payload,res.token);state.pending=null;clearMsg();
+  }catch(err){setMsg('error',err.message||'Registration could not be confirmed.');state.init=null;}finally{state.submitting=false;disableForm(false);$('submitBtn').textContent='Get QR Pass';}
+});
 $('qrColor').addEventListener('input',()=>{if(state.qrUrl)drawQr();});
 $('downloadBtn').addEventListener('click',()=>{const c=$('qrHolder').querySelector('canvas');if(!c)return;const out=document.createElement('canvas');const pad=34;const label=60;out.width=c.width+pad*2;out.height=c.height+pad*2+label;const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);ctx.drawImage(c,pad,pad);ctx.fillStyle='#1a2864';ctx.font='bold 22px Arial';ctx.textAlign='center';ctx.fillText('Ortho Workshop',out.width/2,out.height-28);ctx.fillStyle='#607196';ctx.font='16px Arial';ctx.fillText((state.current?.name||'Attendee'),out.width/2,out.height-8);const a=document.createElement('a');a.href=out.toDataURL('image/png');a.download=((state.current?.name||'attendee').replace(/[^a-z0-9]+/ig,'-').replace(/^-|-$/g,'')||'attendee')+'-qr.png';a.click();});
 $('printBtn').addEventListener('click',()=>window.print());
-$('againBtn').addEventListener('click',()=>{$('regForm').reset();$('passCard').classList.remove('show');$('formCard').style.display='';$('qrHolder').innerHTML='';state.init=null;state.qrUrl='';state.current=null;clearMsg();window.scrollTo({top:0,behavior:'smooth'});});
+$('againBtn').addEventListener('click',()=>{$('regForm').reset();$('passCard').classList.remove('show');$('formCard').style.display='';$('qrHolder').innerHTML='';state.init=null;state.pending=null;state.qrUrl='';state.current=null;clearMsg();window.scrollTo({top:0,behavior:'smooth'});});
 fetchInit().catch(()=>null);
 </script>
 </body>
