@@ -9,96 +9,49 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{
-  --bg:#eaf2ff;
-  --bg2:#f7fbff;
-  --ink:#172552;
-  --muted:#607196;
-  --line:rgba(255,255,255,.42);
-  --glass:rgba(255,255,255,.48);
-  --glass-strong:rgba(255,255,255,.68);
-  --blue:#2f6fff;
-  --blue2:#18b8d6;
-  --navy:#1a2864;
-  --success:#14926a;
-  --error:#c64f63;
-  --shadow:0 24px 70px rgba(30,58,138,.16);
-  --radius:28px;
+  --bg:#edf4ff; --bg2:#f9fbff; --ink:#16244a; --muted:#667699; --line:rgba(255,255,255,.55);
+  --glass:rgba(255,255,255,.45); --glass2:rgba(255,255,255,.68); --blue:#2f6fff; --blue2:#14bfd5;
+  --navy:#1a2864; --success:#14926a; --error:#c64f63; --shadow:0 28px 80px rgba(30,58,138,.16); --radius:30px;
 }
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eaf2ff 0%,#f5f9ff 55%,#eef6ff 100%);}
-body::before,body::after{content:"";position:fixed;inset:auto;pointer-events:none;filter:blur(8px);z-index:0}
-body::before{top:-90px;left:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(47,111,255,.22),transparent 62%)}
-body::after{right:-70px;bottom:-90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(24,184,214,.18),transparent 62%)}
-img{display:block;max-width:100%}
-button,input,select{font:inherit}
-.shell{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:26px 18px 42px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand img{width:132px;height:auto}
-.brand h1{margin:0;font-size:20px;letter-spacing:-.02em}
-.brand p{margin:4px 0 0;font-size:13px;color:var(--muted)}
-.mini-badge{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:var(--glass-strong);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow);backdrop-filter:blur(18px);font-size:13px;font-weight:700;color:var(--navy)}
-.dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--blue));box-shadow:0 0 0 5px rgba(47,111,255,.13)}
-.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
-.panel{background:var(--glass);border:1px solid rgba(255,255,255,.72);box-shadow:var(--shadow);backdrop-filter:blur(22px);border-radius:var(--radius)}
-.hero{padding:34px 30px;overflow:hidden;position:relative;min-height:560px;display:flex;flex-direction:column;justify-content:space-between}
-.hero::after{content:"";position:absolute;inset:auto -60px -60px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(24,184,214,.22),transparent 64%)}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.78);font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
-.hero h2{font-size:clamp(34px,5.5vw,66px);line-height:.95;letter-spacing:-.05em;margin:16px 0 12px;max-width:7ch}
-.hero p{max-width:490px;color:var(--muted);font-size:16px;line-height:1.7;margin:0}
-.quick{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.quick span{padding:11px 14px;border-radius:18px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.76);color:var(--navy);font-size:13px;font-weight:700}
-.med-card{margin-top:28px;padding:18px;border-radius:24px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.74);display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}
-.med-visual{height:180px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(231,243,255,.9));border:1px solid rgba(220,232,255,.9);display:grid;place-items:center}
-.med-text h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
-.med-text p{font-size:14px;max-width:none}
-.glow-icon{display:grid;place-items:center;width:88px;height:88px;border-radius:26px;background:linear-gradient(135deg,rgba(24,184,214,.12),rgba(47,111,255,.16));margin:auto}
-.form-panel{padding:24px 24px 22px;display:flex;flex-direction:column}
-.form-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:18px}
-.form-head h3{margin:0;font-size:26px;letter-spacing:-.03em}
-.form-head p{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.65}
-.flow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.flow span{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.74);font-size:12px;font-weight:800;color:var(--navy)}
-form{display:grid;gap:14px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field label{display:block;font-size:12px;font-weight:800;color:var(--navy);margin:0 0 7px;letter-spacing:.02em}
-.control{position:relative}
-.control svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#7d8eb6;pointer-events:none}
-input,select{width:100%;min-height:54px;border-radius:18px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.68);padding:14px 15px 14px 46px;color:var(--ink);outline:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.5);transition:.18s ease}
-select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7d8eb6 50%),linear-gradient(135deg,#7d8eb6 50%,transparent 50%);background-position:calc(100% - 18px) calc(50% - 2px),calc(100% - 12px) calc(50% - 2px);background-size:6px 6px,6px 6px;background-repeat:no-repeat}
-input:focus,select:focus{background:rgba(255,255,255,.92);border-color:rgba(47,111,255,.45);box-shadow:0 0 0 4px rgba(47,111,255,.10)}
-.hint{margin-top:6px;font-size:11px;color:var(--muted)}
+*{box-sizing:border-box} html,body{margin:0;padding:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#ebf3ff 0%,#f5f9ff 55%,#eef6ff 100%)}
+body::before,body::after{content:"";position:fixed;pointer-events:none;filter:blur(12px);z-index:0;border-radius:50%}
+body::before{width:380px;height:380px;left:-120px;top:-90px;background:radial-gradient(circle,rgba(47,111,255,.18),transparent 62%)}
+body::after{width:420px;height:420px;right:-120px;bottom:-120px;background:radial-gradient(circle,rgba(20,191,213,.16),transparent 62%)}
+img{display:block;max-width:100%} button,input,select{font:inherit}
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:26px 16px 42px}
+.top{max-width:1080px;width:100%;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:14px} .brand img{width:132px;height:auto} .brand h1{margin:0;font-size:20px;letter-spacing:-.02em} .brand p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.top-pill{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;background:var(--glass2);border:1px solid rgba(255,255,255,.76);backdrop-filter:blur(18px);box-shadow:var(--shadow);font-size:13px;font-weight:700;color:var(--navy)}
+.top-pill span{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--blue));box-shadow:0 0 0 5px rgba(47,111,255,.12)}
+.stage{max-width:1080px;width:100%;margin:0 auto;display:grid;place-items:center;flex:1}
+.card{width:min(100%,640px);background:var(--glass);border:1px solid rgba(255,255,255,.74);backdrop-filter:blur(22px);box-shadow:var(--shadow);border-radius:var(--radius);padding:32px 30px 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.78);font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+.card h2{margin:16px 0 8px;font-size:clamp(32px,5vw,46px);line-height:1.02;letter-spacing:-.04em}
+.lead{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.7}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px} .flow span{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.74);font-size:12px;font-weight:800;color:var(--navy)}
+.form-grid{display:grid;gap:14px} .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{position:relative}
+.field input,.field select{width:100%;min-height:58px;border-radius:20px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.72);padding:24px 16px 12px 48px;color:var(--ink);outline:none;transition:.18s ease;box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7d8eb6 50%),linear-gradient(135deg,#7d8eb6 50%,transparent 50%);background-position:calc(100% - 20px) calc(50% - 2px),calc(100% - 14px) calc(50% - 2px);background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.field input:focus,.field select:focus{background:rgba(255,255,255,.95);border-color:rgba(47,111,255,.48);box-shadow:0 0 0 4px rgba(47,111,255,.10)}
+.field label{position:absolute;left:48px;top:19px;font-size:14px;color:#7a8baa;pointer-events:none;transition:.16s ease;background:transparent}
+.field.active label,.field.filled label{top:10px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--blue)}
+.field svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#7d8eb6;pointer-events:none}
+.help{margin-top:6px;font-size:11px;color:var(--muted);padding-left:2px}
 .hidden-trap{position:absolute;left:-5000px;opacity:0;pointer-events:none}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-.btn{border:0;border-radius:18px;padding:14px 18px;font-weight:800;cursor:pointer;transition:.18s ease;min-height:52px}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:linear-gradient(135deg,var(--blue),#5a90ff);color:#fff;box-shadow:0 14px 34px rgba(47,111,255,.22)}
-.btn-secondary{background:rgba(255,255,255,.72);color:var(--navy);border:1px solid rgba(255,255,255,.85)}
-.msg{display:none;padding:13px 15px;border-radius:18px;font-size:14px;line-height:1.55;margin-top:2px}
-.msg.show{display:block}
-.msg.info{background:rgba(47,111,255,.10);color:#264f9b}
-.msg.error{background:rgba(198,79,99,.10);color:#a23a50}
-.msg.success{background:rgba(20,146,106,.10);color:#12684c}
-.pass{display:none;margin-top:22px;padding:20px}
-.pass.show{display:block}
-.pass-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 4px 18px;border-bottom:1px solid rgba(255,255,255,.65)}
-.pass-head h3{margin:0;font-size:28px;letter-spacing:-.03em}
-.pass-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
-.pass-head img{width:108px}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.btn{border:0;border-radius:18px;padding:15px 20px;min-height:54px;font-weight:800;cursor:pointer;transition:.18s ease} .btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#5c93ff);color:#fff;box-shadow:0 14px 34px rgba(47,111,255,.22)}
+.msg{display:none;padding:14px 16px;border-radius:18px;font-size:14px;line-height:1.55;margin-top:4px} .msg.show{display:block} .msg.info{background:rgba(47,111,255,.10);color:#264f9b} .msg.error{background:rgba(198,79,99,.10);color:#a23a50} .msg.success{background:rgba(20,146,106,.10);color:#12684c}
+.pass{display:none;width:min(100%,760px);background:var(--glass);border:1px solid rgba(255,255,255,.74);backdrop-filter:blur(22px);box-shadow:var(--shadow);border-radius:var(--radius);padding:24px} .pass.show{display:block}
+.pass-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.66)} .pass-head h3{margin:0;font-size:30px;letter-spacing:-.03em} .pass-head p{margin:4px 0 0;color:var(--muted);font-size:14px} .pass-head img{width:106px}
 .pass-wrap{display:grid;grid-template-columns:320px 1fr;gap:22px;padding-top:18px}
-.qr-box{padding:18px;border-radius:26px;background:rgba(255,255,255,.54);border:1px solid rgba(255,255,255,.76);text-align:center}
-.qr-frame{min-height:290px;border-radius:22px;background:#fff;border:1px dashed #c6d6ff;display:grid;place-items:center;padding:16px}
-.qr-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)}
-input[type=color]{width:42px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.9);background:#fff;padding:5px}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.detail{padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.76)}
-.detail span{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6c7b9f}
-.detail b{display:block;margin-top:7px;font-size:15px;overflow-wrap:anywhere}
-.pass-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.subtle{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.55}
-@media (max-width:1000px){.grid,.pass-wrap{grid-template-columns:1fr}.hero{min-height:auto}}
-@media (max-width:700px){.shell{padding:18px 12px 34px}.top{flex-direction:column;align-items:flex-start}.brand img{width:116px}.hero,.form-panel,.pass{padding:20px}.med-card{grid-template-columns:1fr}.row,.detail-grid{grid-template-columns:1fr}.actions,.pass-actions{flex-direction:column}.btn{width:100%}.pass-head{flex-direction:column;align-items:flex-start}.pass-head img{width:92px}}
-@media print{body{background:#fff}.top,.grid>.hero,.actions,.subtle,.pass-actions,.flow{display:none!important}.shell{max-width:none;padding:0}.form-panel{display:none}.pass{display:block!important;box-shadow:none;border:1px solid #ccc;background:#fff}}
+.qr-box{padding:18px;border-radius:24px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.78);text-align:center} .qr-frame{min-height:286px;border-radius:22px;background:#fff;border:1px dashed #c8d7fb;display:grid;place-items:center;padding:16px}
+.qr-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)} input[type=color]{width:42px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.9);background:#fff;padding:5px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} .detail{padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.76)} .detail span{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6c7b9f} .detail b{display:block;margin-top:7px;font-size:15px;overflow-wrap:anywhere}
+.pass-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px} .btn-secondary{background:rgba(255,255,255,.72);color:var(--navy);border:1px solid rgba(255,255,255,.85)} .subtle{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.55}
+@media (max-width:760px){.shell{padding:18px 12px 30px}.top{flex-direction:column;align-items:flex-start}.brand img{width:116px}.card,.pass{padding:22px 18px}.row,.detail-grid,.pass-wrap{grid-template-columns:1fr}.actions,.pass-actions{flex-direction:column;align-items:stretch}.btn{width:100%}.pass-head{flex-direction:column;align-items:flex-start}.pass-head img{width:92px}}
+@media print{body{background:#fff}.top,.card{display:none!important}.shell{padding:0}.pass{display:block!important;box-shadow:none;border:1px solid #ccc;background:#fff}.pass-actions,.subtle{display:none!important}}
 </style>
 </head>
 <body>
@@ -108,74 +61,36 @@ input[type=color]{width:42px;height:42px;border-radius:13px;border:1px solid rgb
       <img src="./doctutorials-logo.png" alt="DocTutorials logo">
       <div>
         <h1>Ortho Workshop</h1>
-        <p>Simple verified registration with instant QR access.</p>
+        <p>Minimal verified registration with QR access.</p>
       </div>
     </div>
-    <div class="mini-badge"><span class="dot"></span>QR opens after successful registration</div>
+    <div class="top-pill"><span></span>Verified QR unlock</div>
   </div>
 
-  <div class="grid">
-    <section class="panel hero">
-      <div>
-        <div class="chip">Orthopaedics workshop</div>
-        <h2>Register. Verify. Access.</h2>
-        <p>A cleaner attendee experience with a glassy medical interface, fast registration flow and verified QR pass delivery.</p>
-        <div class="quick">
-          <span>Minimal form</span>
-          <span>Verified access</span>
-          <span>Print-ready pass</span>
-        </div>
-      </div>
-      <div class="med-card">
-        <div class="med-visual" aria-hidden="true">
-          <div class="glow-icon">
-            <svg viewBox="0 0 96 96" width="62" height="62" fill="none">
-              <path d="M36 18c7 0 12 5 12 12v9l8 8c2 2 2 5 0 7l-4 4 10 10c4 4 4 9 0 13s-9 4-13 0L49 71l-4 4c-2 2-5 2-7 0l-8-8h-9c-7 0-12-5-12-12v-9c0-7 5-12 12-12h9l8-8c2-2 5-2 7 0l4 4 10-10c4-4 9-4 13 0s4 9 0 13L62 43l4 4c2 2 2 5 0 7l-8 8" stroke="#1a2864" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M36 28v20M26 38h20" stroke="#2f6fff" stroke-width="5" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="med-text">
-          <h3>Medical, not messy</h3>
-          <p>Shorter content, fewer distractions and a more polished workshop feel for doctors and residents.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel form-panel" id="formPanel">
-      <div class="form-head">
-        <div>
-          <h3>Attendee Registration</h3>
-          <p>Fill the form. We will show the QR pass only after the registration is confirmed.</p>
-        </div>
-      </div>
-      <div class="flow">
-        <span>1. Register</span>
-        <span>2. Verify</span>
-        <span>3. QR Pass</span>
-      </div>
+  <div class="stage" id="stage">
+    <section class="card" id="formCard">
+      <div class="eyebrow">Orthopaedics Workshop</div>
+      <h2>Get your QR pass</h2>
+      <p class="lead">A simple registration flow. Complete the form and get your pass after successful verification.</p>
+      <div class="flow"><span>Register</span><span>Verify</span><span>Access</span></div>
       <form id="regForm" novalidate>
-        <div class="field">
-          <label for="name">Full Name *</label>
-          <div class="control">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input id="name" type="text" placeholder="Enter full name" maxlength="100" required>
-          </div>
-        </div>
-        <div class="field">
-          <label for="college">College / Institution *</label>
-          <div class="control">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5-9 5-9-5Zm3 3v5c0 1 3 3 6 3s6-2 6-3v-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            <input id="college" type="text" placeholder="Enter college or institution" maxlength="150" required>
-          </div>
-        </div>
-        <div class="row">
+        <div class="form-grid">
           <div class="field">
-            <label for="year">Year of Residency *</label>
-            <div class="control">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <label for="name">Full Name</label>
+            <input id="name" type="text" maxlength="100" required autocomplete="name">
+          </div>
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5-9 5-9-5Zm3 3v5c0 1 3 3 6 3s6-2 6-3v-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <label for="college">College / Institution</label>
+            <input id="college" type="text" maxlength="150" required>
+          </div>
+          <div class="row">
+            <div class="field">
               <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4-7 4-7-4 7-4Zm7 7-7 4-7-4m14 4-7 4-7-4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <label for="year">Year of Residency</label>
               <select id="year" required>
-                <option value="">Select year</option>
+                <option value=""></option>
                 <option>1st Year (JR1)</option>
                 <option>2nd Year (JR2)</option>
                 <option>3rd Year (JR3)</option>
@@ -183,66 +98,61 @@ input[type=color]{width:42px;height:42px;border-radius:13px;border:1px solid rgb
                 <option>Intern / Other</option>
               </select>
             </div>
+            <div class="field">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16H7z" stroke="currentColor" stroke-width="2"/><path d="M11 17h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <label for="phone">Phone Number</label>
+              <input id="phone" type="tel" maxlength="16" required inputmode="tel">
+              <div class="help">10–15 digits</div>
+            </div>
           </div>
           <div class="field">
-            <label for="phone">Phone Number *</label>
-            <div class="control">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16H7z" stroke="currentColor" stroke-width="2"/><path d="M11 17h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <input id="phone" type="tel" placeholder="Enter phone number" maxlength="16" required>
-            </div>
-            <div class="hint">10–15 digits, country code optional.</div>
-          </div>
-        </div>
-        <div class="field">
-          <label for="email">Email ID *</label>
-          <div class="control">
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            <input id="email" type="email" placeholder="name@example.com" maxlength="254" required>
+            <label for="email">Email ID</label>
+            <input id="email" type="email" maxlength="254" required autocomplete="email">
           </div>
+          <input class="hidden-trap" id="website" type="text" tabindex="-1" autocomplete="off">
+          <div class="actions">
+            <button id="submitBtn" class="btn btn-primary" type="submit">Get QR Pass</button>
+          </div>
+          <div id="msg" class="msg" aria-live="polite"></div>
         </div>
-        <input class="hidden-trap" id="website" type="text" tabindex="-1" autocomplete="off">
-        <div class="actions">
-          <button id="submitBtn" class="btn btn-primary" type="submit">Get QR Pass</button>
-          <button id="sampleBtn" class="btn btn-secondary" type="button">Sample Data</button>
-        </div>
-        <div id="msg" class="msg" aria-live="polite"></div>
       </form>
     </section>
-  </div>
 
-  <section id="passCard" class="panel pass" aria-live="polite">
-    <div class="pass-head">
-      <div>
-        <h3>Resource Access Pass</h3>
-        <p>Registration verified successfully.</p>
+    <section id="passCard" class="pass" aria-live="polite">
+      <div class="pass-head">
+        <div>
+          <h3>Resource Access Pass</h3>
+          <p>Registration verified successfully.</p>
+        </div>
+        <img src="./doctutorials-logo.png" alt="DocTutorials logo">
       </div>
-      <img src="./doctutorials-logo.png" alt="DocTutorials logo">
-    </div>
-    <div class="pass-wrap">
-      <div class="qr-box">
-        <div class="qr-frame" id="qrHolder"></div>
-        <div class="qr-tools">
-          <span>QR color</span>
-          <input id="qrColor" type="color" value="#2f6fff" aria-label="QR color">
+      <div class="pass-wrap">
+        <div class="qr-box">
+          <div class="qr-frame" id="qrHolder"></div>
+          <div class="qr-tools">
+            <span>QR color</span>
+            <input id="qrColor" type="color" value="#2f6fff" aria-label="QR color">
+          </div>
+        </div>
+        <div>
+          <div class="detail-grid">
+            <div class="detail"><span>Name</span><b id="dName">—</b></div>
+            <div class="detail"><span>College</span><b id="dCollege">—</b></div>
+            <div class="detail"><span>Residency</span><b id="dYear">—</b></div>
+            <div class="detail"><span>Phone</span><b id="dPhone">—</b></div>
+            <div class="detail"><span>Email</span><b id="dEmail">—</b></div>
+          </div>
+          <div class="pass-actions">
+            <button id="downloadBtn" class="btn btn-primary" type="button">Download QR PNG</button>
+            <button id="printBtn" class="btn btn-secondary" type="button">Print Pass</button>
+            <button id="againBtn" class="btn btn-secondary" type="button">Register Another</button>
+          </div>
+          <div class="subtle">The direct workshop resource link is not shown in the attendee interface.</div>
         </div>
       </div>
-      <div>
-        <div class="detail-grid">
-          <div class="detail"><span>Name</span><b id="dName">—</b></div>
-          <div class="detail"><span>College</span><b id="dCollege">—</b></div>
-          <div class="detail"><span>Residency</span><b id="dYear">—</b></div>
-          <div class="detail"><span>Phone</span><b id="dPhone">—</b></div>
-          <div class="detail"><span>Email</span><b id="dEmail">—</b></div>
-        </div>
-        <div class="pass-actions">
-          <button id="downloadBtn" class="btn btn-primary" type="button">Download QR PNG</button>
-          <button id="printBtn" class="btn btn-secondary" type="button">Print Pass</button>
-          <button id="againBtn" class="btn btn-secondary" type="button">Register Another</button>
-        </div>
-        <div class="subtle">The direct workshop resource link is not shown in the attendee interface.</div>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>
 <script>
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbziH1yt1rA5HcCA6ssDPuDao2vgcyw2veW-LPsxzphXimgrpfIRBRqnJJ2FNgGYVWPTiw/exec';
@@ -259,16 +169,17 @@ function disableForm(flag){[...$('regForm').querySelectorAll('input,select,butto
 function jsonp(params){return new Promise((resolve,reject)=>{const cb='orthoCb_'+uuid();const url=new URL(ENDPOINT);Object.entries({...params,callback:cb,nonceR:uuid()}).forEach(([k,v])=>url.searchParams.set(k,v));const s=document.createElement('script');let t;const done=()=>{clearTimeout(t);delete window[cb];s.remove();};window[cb]=data=>{done();resolve(data);};s.onerror=()=>{done();reject(new Error('Request failed'));};t=setTimeout(()=>{done();reject(new Error('Timeout'));},15000);s.src=url.href;document.head.appendChild(s);});}
 async function fetchInit(){if(state.init&&Date.now()-state.init.localTime<8*60*1000)return state.init;const res=await jsonp({action:'init'});if(!res||!res.ok||!res.nonce)throw new Error('Init failed');state.init={nonce:res.nonce,issuedAt:res.issuedAt,localTime:Date.now()};return state.init;}
 async function pollReceipt(id,ts){for(let i=0;i<6;i++){if(i)await new Promise(r=>setTimeout(r,1200));try{const res=await jsonp({action:'receipt',id,ts});if(res&&res.ok&&res.saved&&res.token)return res;}catch(e){}}return null;}
-function fillPass(data,token){state.current=data;state.qrUrl=`${ENDPOINT}?action=access&token=${encodeURIComponent(token)}`;$('dName').textContent=data.name;$('dCollege').textContent=data.college;$('dYear').textContent=data.year;$('dPhone').textContent=data.phone;$('dEmail').textContent=data.email;$('passCard').classList.add('show');$('passCard').scrollIntoView({behavior:'smooth',block:'start'});drawQr();}
+function fillPass(data,token){state.current=data;state.qrUrl=`${ENDPOINT}?action=access&token=${encodeURIComponent(token)}`;$('dName').textContent=data.name;$('dCollege').textContent=data.college;$('dYear').textContent=data.year;$('dPhone').textContent=data.phone;$('dEmail').textContent=data.email;$('formCard').style.display='none';$('passCard').classList.add('show');$('passCard').scrollIntoView({behavior:'smooth',block:'start'});drawQr();}
 function drawQr(){const holder=$('qrHolder');holder.innerHTML='';state.qr=new QRCode(holder,{text:state.qrUrl,width:248,height:248,colorDark:$('qrColor').value,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
 async function submitRegistration(payload){await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)}).catch(()=>null);return pollReceipt(payload.id,payload.timestamp);}
-$('regForm').addEventListener('submit',async e=>{e.preventDefault();clearMsg();const name=$('name').value.trim();const college=$('college').value.trim();const year=$('year').value;const phone=sanitizePhone($('phone').value.trim());const email=$('email').value.trim();const website=$('website').value.trim();$('phone').value=phone;if(!name||!college||!year||!phone||!email)return setMsg('error','Please fill all required fields.');if(!YEARS.includes(year))return setMsg('error','Please select a valid residency year.');if(!validPhone(phone))return setMsg('error','Please enter a valid phone number.');if(!validEmail(email))return setMsg('error','Please enter a valid email address.');try{disableForm(true);$('submitBtn').textContent='Verifying…';setMsg('info','Checking your registration...');const init=await fetchInit();const payload={id:uuid(),timestamp:new Date().toISOString(),name,college,year,phone,email,honeypot:website,nonce:init.nonce,issuedAt:init.issuedAt,elapsedMs:Date.now()-init.localTime};const receipt=await submitRegistration(payload);if(!receipt||!receipt.saved||!receipt.token)throw new Error('No receipt');setMsg('success','Registration confirmed. Your QR pass is ready.');fillPass(payload,receipt.token);}catch(err){setMsg('error','Could not verify registration right now. Please try again.');state.init=null;}finally{disableForm(false);$('submitBtn').textContent='Get QR Pass';}});
-$('sampleBtn').addEventListener('click',()=>{$('name').value='Dr. JP Reddy';$('college').value='Orthocare Medical College';$('year').value='2nd Year (JR2)';$('phone').value='9876543210';$('email').value='jp.reddy@example.com';clearMsg();});
+$('regForm').addEventListener('submit',async e=>{e.preventDefault();clearMsg();const name=$('name').value.trim();const college=$('college').value.trim();const year=$('year').value;const phone=sanitizePhone($('phone').value.trim());const email=$('email').value.trim();const website=$('website').value.trim();$('phone').value=phone;if(!name||!college||!year||!phone||!email)return setMsg('error','Please fill all required fields.');if(!YEARS.includes(year))return setMsg('error','Please select a valid residency year.');if(!validPhone(phone))return setMsg('error','Please enter a valid phone number.');if(!validEmail(email))return setMsg('error','Please enter a valid email address.');try{disableForm(true);$('submitBtn').textContent='Verifying…';setMsg('info','Checking your registration...');const init=await fetchInit();const payload={id:uuid(),timestamp:new Date().toISOString(),name,college,year,phone,email,honeypot:website,nonce:init.nonce,issuedAt:init.issuedAt,elapsedMs:Date.now()-init.localTime};const receipt=await submitRegistration(payload);if(!receipt||!receipt.saved||!receipt.token)throw new Error('No receipt');setMsg('success','Registration confirmed.');fillPass(payload,receipt.token);}catch(err){setMsg('error','Could not verify registration right now. Please try again.');state.init=null;}finally{disableForm(false);$('submitBtn').textContent='Get QR Pass';}});
 $('qrColor').addEventListener('input',()=>{if(state.qrUrl)drawQr();});
 $('downloadBtn').addEventListener('click',()=>{const c=$('qrHolder').querySelector('canvas');if(!c)return;const out=document.createElement('canvas');const pad=34;const label=60;out.width=c.width+pad*2;out.height=c.height+pad*2+label;const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);ctx.drawImage(c,pad,pad);ctx.fillStyle='#1a2864';ctx.font='bold 22px Arial';ctx.textAlign='center';ctx.fillText('Ortho Workshop',out.width/2,out.height-28);ctx.fillStyle='#607196';ctx.font='16px Arial';ctx.fillText((state.current?.name||'Attendee'),out.width/2,out.height-8);const a=document.createElement('a');a.href=out.toDataURL('image/png');a.download=((state.current?.name||'attendee').replace(/[^a-z0-9]+/ig,'-').replace(/^-|-$/g,'')||'attendee')+'-qr.png';a.click();});
 $('printBtn').addEventListener('click',()=>window.print());
-$('againBtn').addEventListener('click',()=>{$('regForm').reset();$('passCard').classList.remove('show');$('qrHolder').innerHTML='';state.init=null;state.qrUrl='';state.current=null;clearMsg();window.scrollTo({top:0,behavior:'smooth'});});
-fetchInit().catch(()=>null);
+$('againBtn').addEventListener('click',()=>{$('regForm').reset();$('passCard').classList.remove('show');$('formCard').style.display='';$('qrHolder').innerHTML='';state.init=null;state.qrUrl='';state.current=null;clearMsg();syncFields();window.scrollTo({top:0,behavior:'smooth'});});
+function syncFields(){document.querySelectorAll('.field').forEach(f=>{const input=f.querySelector('input,select');const active=document.activeElement===input;const filled=!!(input&&input.value);f.classList.toggle('active',active);f.classList.toggle('filled',filled);});}
+document.querySelectorAll('.field input,.field select').forEach(el=>{el.addEventListener('focus',syncFields);el.addEventListener('blur',syncFields);el.addEventListener('input',syncFields);el.addEventListener('change',syncFields);});
+syncFields(); fetchInit().catch(()=>null);
 </script>
 </body>
 </html>
