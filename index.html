@@ -5,87 +5,121 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ortho Workshop | DocTutorials</title>
 <meta name="theme-color" content="#2f6fff">
-<link rel="icon" href="./favicon.png?v=4" type="image/png">
-<link rel="shortcut icon" href="./favicon.ico?v=4">
+<link rel="icon" type="image/png" href="./favicon.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-:root{--ink:#192b50;--muted:#536786;--blue:#0879ed;--navy:#16254b;--line:#9fb0ca;--shadow:0 22px 72px rgba(35,75,133,.14);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 14% 18%,#d8eaff 0%,transparent 46%),radial-gradient(ellipse at 92% 82%,#cce9f5 0%,transparent 43%),linear-gradient(135deg,#edf4fc,#f7fbff 55%,#e5eef9)}
-.medical-bg{position:fixed;inset:0;width:100%;height:100%;color:#3574ab;opacity:.19;pointer-events:none;z-index:0}
-.shell{min-height:100vh;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 18px 22px;gap:24px}.stage{display:grid;place-items:center;width:100%;max-width:880px}.card,.pass{width:min(100%,536px);border-radius:28px;background:rgba(255,255,255,.76);border:1px solid #fff;box-shadow:var(--shadow),inset 0 1px 0 #fff;backdrop-filter:blur(24px);padding:30px 32px 28px;animation:enter .35s ease-out}@keyframes enter{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.card-heading{display:flex;align-items:center;gap:14px;margin-bottom:25px}.workshop-mark{height:56px;width:56px;flex:none;display:grid;place-items:center;border:1px solid #c3dafa;background:linear-gradient(145deg,#e9f5ff,#f9fcff);border-radius:18px;color:#0873df}.workshop-mark svg{width:38px;height:38px}.card-heading h1{font-size:29px;line-height:1.12;letter-spacing:-1px;margin:0;font-weight:740;color:#15294f}.card-heading p{color:#526887;margin:5px 0 0;font-size:14px}
-.form-grid{display:grid;gap:16px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{position:relative;min-width:0}.field label{display:block;margin:0 0 7px;font-size:13px;line-height:18px;font-weight:700;color:#23395d;letter-spacing:.005em}.field label span{color:#1164b5}.field svg{position:absolute;left:14px;top:42px;width:19px;height:19px;color:#48678c;pointer-events:none}.field input,.field select{width:100%;height:53px;border:1px solid #9fb0ca;border-radius:12px;background:#fff;color:#15294f;outline:none;padding:0 13px 0 43px;font:inherit;font-size:15px;transition:border-color .18s,box-shadow .18s;box-shadow:0 2px 4px #19385b06}.field input::placeholder{color:#62738b;opacity:1}.field select:invalid{color:#62738b}.field select{appearance:none;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 7 5 5 5-5' stroke='%2348678c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/18px}.field input:focus,.field select:focus{border-color:#0879ed;box-shadow:0 0 0 3px #0879ed20}.field:focus-within label{color:#075fb8}.field input:-webkit-autofill{-webkit-text-fill-color:#15294f;box-shadow:0 0 0 1000px #fff inset}.hidden-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}.actions{margin-top:4px}.btn{font:inherit;font-weight:700;min-height:51px;padding:12px 18px;border-radius:13px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s}.btn:focus-visible{outline:3px solid #8dbfff;outline-offset:3px}.btn:disabled{opacity:.6;cursor:wait}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn-primary{background:linear-gradient(110deg,#056bdc,#2489f4);color:#fff;box-shadow:0 7px 18px #126ee02e}.actions .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}.actions .btn span{font-size:19px}.btn-secondary{background:white;color:#23436c;border-color:#a7b9d2}.msg{display:none;padding:12px 14px;border-radius:10px;line-height:1.5;font-size:13px}.msg.show{display:block}.msg.info{background:#e5f0fe;color:#234b8d}.msg.error{background:#fff0f1;color:#a02c40}.msg.success{background:#e3f5ed;color:#176c51}
-.powered{display:flex;align-items:center;justify-content:center;gap:10px;color:#546b89;font-size:12px}.powered img{width:76px;height:auto;display:block}.pass{display:none;width:min(100%,750px)}.pass.show{display:block}.pass-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid #d7e2f0}.pass-head h3{font-size:25px;margin:0;color:var(--ink)}.pass-head p{font-size:14px;color:var(--muted);margin:5px 0 0}.pass-head img{width:90px;height:auto}.pass-wrap{display:grid;grid-template-columns:300px 1fr;gap:22px;padding-top:20px}.qr-box{padding:12px;background:#fff;border:1px solid #b8c9df;border-radius:18px;text-align:center}.qr-frame{display:grid;place-items:center;min-height:280px;padding:12px}.qr-frame canvas,.qr-frame img{max-width:100%;height:auto}.qr-tools{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:8px}.qr-tools input{width:36px;height:32px;border:1px solid #a9b9cf;border-radius:6px;background:white}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail{min-width:0;padding:12px;background:#fff;border:1px solid #c9d6e6;border-radius:12px}.detail:last-child{grid-column:1/-1}.detail span{display:block;font-size:11px;color:var(--muted);font-weight:650}.detail b{display:block;margin-top:5px;font-size:14px;overflow-wrap:anywhere}.pass-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-@media(max-width:650px){.shell{padding:24px 16px 20px;gap:20px;justify-content:flex-start}.card,.pass{padding:24px 20px;border-radius:24px}.card-heading h1{font-size:25px}.form-grid{gap:14px}.row{grid-template-columns:1fr;gap:14px}.field input,.field select{font-size:16px}.medical-bg{opacity:.12}.pass-wrap{grid-template-columns:1fr}.pass-actions .btn{flex:1 1 100%}.pass-head h3{font-size:22px}.qr-frame{min-height:260px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media print{body{background:white}.medical-bg,.card,.powered,.pass-actions,.qr-tools{display:none!important}.shell{padding:0}.pass{box-shadow:none;backdrop-filter:none;border:1px solid #aaa;background:white}.pass-wrap{grid-template-columns:300px 1fr}}
+:root{--bg:#eef5ff;--bg2:#f8fbff;--ink:#1b2852;--muted:#63759b;--blue:#2f6fff;--blue2:#13bfd4;--navy:#1a2864;--line:#d9e5fb;--glass:rgba(255,255,255,.62);--shadow:0 24px 80px rgba(32,69,149,.14);--success:#15916b;--error:#ca5063;--radius:30px;}
+*{box-sizing:border-box} html,body{margin:0;padding:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(180deg,#edf4ff 0%,#f8fbff 58%,#eef7ff 100%)} button,input,select{font:inherit} img{display:block;max-width:100%}
+body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;filter:blur(10px);z-index:0} body::before{width:340px;height:340px;left:-100px;top:-100px;background:radial-gradient(circle,rgba(47,111,255,.18),transparent 62%)} body::after{width:420px;height:420px;right:-120px;bottom:-140px;background:radial-gradient(circle,rgba(19,191,212,.14),transparent 62%)}
+.ortho-decor,.ortho-decor2{position:fixed;pointer-events:none;opacity:.18;z-index:0} .ortho-decor{left:48px;top:190px} .ortho-decor2{right:58px;bottom:140px;transform:scale(1.06)}
+.shell{position:relative;z-index:1;min-height:100vh;padding:28px 16px 40px}
+.top{max-width:1120px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;gap:18px} .brand{display:flex;align-items:center;gap:14px} .brand img{width:138px;height:auto} .brand h1{margin:0;font-size:22px;letter-spacing:-.02em} .brand p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.74);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.84);box-shadow:var(--shadow);font-size:13px;font-weight:800;color:var(--navy)} .badge i{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--blue));display:block;box-shadow:0 0 0 5px rgba(47,111,255,.12)}
+.stage{max-width:1120px;margin:0 auto;display:grid;place-items:center}
+.card,.pass{width:min(100%,700px);background:var(--glass);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.78);box-shadow:var(--shadow);border-radius:var(--radius)}
+.card{padding:32px 30px 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.86);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+.card h2{margin:16px 0 8px;font-size:clamp(34px,5vw,48px);line-height:1.02;letter-spacing:-.04em} .lead{margin:0 0 22px;color:var(--muted);font-size:16px;line-height:1.7;max-width:560px}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px} .flow span{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.82);font-size:12px;font-weight:800;color:var(--navy)}
+.form-grid{display:grid;gap:14px} .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--navy);margin:0 0 8px 2px} .control{position:relative} .control svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#6d80a8;pointer-events:none} .control input,.control select{width:100%;min-height:56px;border-radius:18px;border:1px solid #d7e4fb;background:rgba(255,255,255,.94);padding:15px 16px 15px 46px;color:var(--ink);outline:none;box-shadow:0 4px 14px rgba(255,255,255,.25) inset;transition:.18s ease} .control input::placeholder{color:#9aa8c4} .control input:focus,.control select:focus{border-color:#8eb2ff;box-shadow:0 0 0 4px rgba(47,111,255,.10)} .control select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#7d8eb6 50%),linear-gradient(135deg,#7d8eb6 50%,transparent 50%);background-position:calc(100% - 18px) calc(50% - 2px),calc(100% - 12px) calc(50% - 2px);background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.help{margin-top:6px;font-size:11px;color:var(--muted);padding-left:2px} .hidden-trap{position:absolute;left:-5000px;opacity:0;pointer-events:none}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px} .btn{border:0;border-radius:18px;padding:15px 20px;min-height:54px;font-weight:800;cursor:pointer;transition:.18s ease} .btn:hover{transform:translateY(-1px)} .btn-primary{background:linear-gradient(135deg,var(--blue),#5d95ff);color:#fff;box-shadow:0 14px 34px rgba(47,111,255,.22)} .btn-secondary{background:rgba(255,255,255,.78);color:var(--navy);border:1px solid rgba(255,255,255,.86)}
+.msg{display:none;padding:14px 16px;border-radius:18px;font-size:14px;line-height:1.55;margin-top:2px} .msg.show{display:block} .msg.info{background:rgba(47,111,255,.10);color:#244d98} .msg.error{background:rgba(202,80,99,.10);color:#a23d51} .msg.success{background:rgba(21,145,107,.10);color:#16654b}
+.footer-note{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.64);font-size:13px;color:var(--muted);text-align:center} .footer-note strong{color:var(--navy)}
+.pass{display:none;padding:24px} .pass.show{display:block} .pass-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.66)} .pass-head h3{margin:0;font-size:30px;letter-spacing:-.03em} .pass-head p{margin:4px 0 0;color:var(--muted);font-size:14px} .pass-head .mini{font-size:13px;font-weight:800;color:var(--blue)}
+.pass-wrap{display:grid;grid-template-columns:320px 1fr;gap:22px;padding-top:18px} .qr-box{padding:18px;border-radius:24px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.82);text-align:center} .qr-frame{min-height:286px;border-radius:22px;background:#fff;border:1px dashed #c8d7fb;display:grid;place-items:center;padding:16px} .qr-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--muted)} input[type=color]{width:42px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.9);background:#fff;padding:5px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} .detail{padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8)} .detail span{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6b7d9f} .detail b{display:block;margin-top:7px;font-size:15px;overflow-wrap:anywhere}
+.pass-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px} .subtle{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.55}
+@media (max-width:760px){.shell{padding:18px 12px 28px}.top{flex-direction:column;align-items:flex-start}.brand img{width:118px}.card,.pass{padding:22px 18px}.row,.detail-grid,.pass-wrap{grid-template-columns:1fr}.actions,.pass-actions{flex-direction:column;align-items:stretch}.btn{width:100%}.pass-head{flex-direction:column;align-items:flex-start}}
+@media print{body{background:#fff}.top,.card{display:none!important}.shell{padding:0}.pass{display:block!important;box-shadow:none;border:1px solid #ccc;background:#fff}.pass-actions,.subtle{display:none!important}}
 </style>
 </head>
 <body>
-<svg class="medical-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-<g id="bone"><path d="M-25-9 C-45-26-64-5-54 12 C-70 31-43 47-27 27 L27-27 C43-47 70-31 54-12 C64 5 45 26 25 9 Z" transform="rotate(45)"/></g>
-<g id="cross"><path d="M-8-25H8V-8H25V8H8V25H-8V8H-25V-8H-8Z"/></g>
-<g id="joint"><path d="M-23-83 C-22-57-22-40-39-18 C-56 6-34 32-13 17 C-5 11 5 11 13 17 C34 32 56 6 39-18 C22-40 22-57 23-83 M-39 38 Q-20 28 0 38 Q20 28 39 38 L25 56 L18 100 M-25 56 L-18 100 M44 44 L56 100"/><path d="M-37 28 Q0 38 37 28" stroke-dasharray="4 7"/><ellipse cx="0" cy="-2" rx="13" ry="20"/></g>
-<g id="spine"><path d="M-9-105 Q-22-65-5-25 T6 45 T-9 106" stroke-dasharray="3 6"/><g><rect x="-24" y="-100" width="48" height="17" rx="7" transform="rotate(-12 0 -92)"/><rect x="-21" y="-78" width="48" height="17" rx="7" transform="rotate(-7 0 -70)"/><rect x="-18" y="-56" width="48" height="17" rx="7" transform="rotate(0 0 -48)"/><rect x="-15" y="-34" width="48" height="17" rx="7" transform="rotate(6 0 -26)"/><rect x="-24" y="-12" width="48" height="17" rx="7" transform="rotate(9 0 -4)"/><rect x="-21" y="10" width="48" height="17" rx="7" transform="rotate(3 0 18)"/><rect x="-18" y="32" width="48" height="17" rx="7" transform="rotate(-4 0 40)"/><rect x="-15" y="54" width="48" height="17" rx="7" transform="rotate(-9 0 62)"/><rect x="-24" y="76" width="48" height="17" rx="7" transform="rotate(-12 0 84)"/></g></g>
-<g id="scope"><path d="M-35-39 V-15 A35 35 0 0 0 35-15 V-39 M0 20 V36 A26 26 0 0 0 52 36 V18"/><circle cx="52" cy="8" r="10"/><path d="M-42-39H-28 M28-39H42"/></g>
-<g id="pulse"><path d="M-65 0H-34L-20-23-4 34 12-44 28 0H65"/></g></defs>
-<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#joint" transform="translate(214 400) rotate(-14) scale(1.35)"/><use href="#spine" transform="translate(1214 424) rotate(12) scale(1.25)"/><use href="#bone" transform="translate(128 130) rotate(27) scale(.78)"/><use href="#bone" transform="translate(1328 701) rotate(-24) scale(.85)"/><use href="#scope" transform="translate(310 724) rotate(-13) scale(.85)"/><use href="#cross" transform="translate(1280 145) rotate(12)"/><use href="#cross" transform="translate(102 655) scale(.55)"/><use href="#pulse" transform="translate(1125 780) scale(.82)"/><use href="#pulse" transform="translate(294 196) scale(.6)"/><circle cx="215" cy="400" r="158" stroke-dasharray="3 10"/><circle cx="1214" cy="424" r="148" stroke-dasharray="3 10"/></g></svg>
+<svg class="ortho-decor" width="160" height="160" viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M63 24c12 0 22 10 22 22v16l15 15c4 4 4 10 0 14l-8 8 19 19c7 7 7 18 0 25s-18 7-25 0L67 124l-8 8c-4 4-10 4-14 0L30 117V101c0-12 10-22 22-22h16l15-15c4-4 10-4 14 0l8 8 19-19c7-7 18-7 25 0s7 18 0 25l-19 19 8 8c4 4 4 10 0 14l-15 15H107c-12 0-22-10-22-22V96L70 81c-4-4-4-10 0-14l8-8-19-19c-7-7-7-18 0-25 4-4 9-6 14-6Z" stroke="#2f6fff" stroke-width="6" stroke-linejoin="round"/><path d="M63 46v28M49 60h28" stroke="#13bfd4" stroke-width="8" stroke-linecap="round"/></svg>
+<svg class="ortho-decor2" width="130" height="130" viewBox="0 0 130 130" fill="none" aria-hidden="true"><rect x="18" y="18" width="94" height="94" rx="24" stroke="#2f6fff" stroke-width="5"/><path d="M65 36v58M36 65h58" stroke="#13bfd4" stroke-width="7" stroke-linecap="round"/></svg>
 <div class="shell">
-  <div class="stage" id="stage">
+  <div class="top">
+    <div class="brand">
+      <img src="./doctutorials-logo.png" alt="DocTutorials logo">
+      <div>
+        <h1>Ortho Workshop</h1>
+        <p>Minimal verified registration with QR access.</p>
+      </div>
+    </div>
+    <div class="badge"><i></i>Verified QR unlock</div>
+  </div>
+  <div class="stage">
     <section class="card" id="formCard">
-      <div class="card-heading"><div class="workshop-mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M19 5v10c0 5-6 7-6 13 0 5 4 7 8 5l3-2 3 2c4 2 8 0 8-5 0-6-6-8-6-13V5M14 37q10-4 20 0l-5 6M19 43l-3-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Ortho Workshop</h1><p>Attendee registration</p></div></div>
+      <div class="eyebrow">Orthopaedics Workshop</div>
+      <h2>Get your QR pass</h2>
+      <p class="lead">Complete the short form below. Your QR pass appears only after successful registration confirmation.</p>
+      <div class="flow"><span>Register</span><span>Verify</span><span>Access</span></div>
       <form id="regForm" novalidate>
         <div class="form-grid">
           <div class="field">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <label for="name">Full name <span>*</span></label>
-            <input id="name" placeholder="Enter your full name" type="text" maxlength="100" required autocomplete="name">
+            <label for="name">Full Name *</label>
+            <div class="control">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="name" type="text" maxlength="100" required autocomplete="name" placeholder="Enter full name">
+            </div>
           </div>
           <div class="field">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5-9 5-9-5Zm3 3v5c0 1 3 3 6 3s6-2 6-3v-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            <label for="college">College / institution <span>*</span></label>
-            <input id="college" placeholder="Enter your college" type="text" maxlength="150" required>
+            <label for="college">College / Institution *</label>
+            <div class="control">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 8l9-5 9 5-9 5-9-5Zm3 3v5c0 1 3 3 6 3s6-2 6-3v-5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <input id="college" type="text" maxlength="150" required placeholder="Enter college or institution">
+            </div>
           </div>
           <div class="row">
             <div class="field">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4-7 4-7-4 7-4Zm7 7-7 4-7-4m14 4-7 4-7-4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-              <label for="year">Year of residency <span>*</span></label>
-              <select id="year" required>
-                <option value="" disabled selected>Select year</option>
-                <option>1st Year (JR1)</option>
-                <option>2nd Year (JR2)</option>
-                <option>3rd Year (JR3)</option>
-                <option>Senior Resident (SR)</option>
-                <option>Intern / Other</option>
-              </select>
+              <label for="year">Year of Residency *</label>
+              <div class="control">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4-7 4-7-4 7-4Zm7 7-7 4-7-4m14 4-7 4-7-4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <select id="year" required>
+                  <option value="">Select year</option>
+                  <option>1st Year (JR1)</option>
+                  <option>2nd Year (JR2)</option>
+                  <option>3rd Year (JR3)</option>
+                  <option>Senior Resident (SR)</option>
+                  <option>Intern / Other</option>
+                </select>
+              </div>
             </div>
             <div class="field">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16H7z" stroke="currentColor" stroke-width="2"/><path d="M11 17h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <label for="phone">Phone number <span>*</span></label>
-              <input id="phone" placeholder="Enter mobile number" type="tel" maxlength="16" required inputmode="tel">
-              
+              <label for="phone">Phone Number *</label>
+              <div class="control">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v16H7z" stroke="currentColor" stroke-width="2"/><path d="M11 17h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input id="phone" type="tel" maxlength="16" required inputmode="tel" placeholder="Enter mobile number">
+              </div>
+              <div class="help">10–15 digits, country code optional.</div>
             </div>
           </div>
           <div class="field">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            <label for="email">Email address <span>*</span></label>
-            <input id="email" placeholder="name@example.com" type="email" maxlength="254" required autocomplete="email">
+            <label for="email">Email ID *</label>
+            <div class="control">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <input id="email" type="email" maxlength="254" required autocomplete="email" placeholder="name@example.com">
+            </div>
           </div>
           <input class="hidden-trap" id="website" type="text" tabindex="-1" autocomplete="off">
           <div class="actions">
-            <button id="submitBtn" class="btn btn-primary" type="submit">Get QR Pass <span aria-hidden="true">→</span></button>
+            <button id="submitBtn" class="btn btn-primary" type="submit">Get QR Pass</button>
           </div>
           <div id="msg" class="msg" aria-live="polite"></div>
         </div>
       </form>
+      <div class="footer-note">Powered by <strong>DocTutorials</strong></div>
     </section>
 
     <section id="passCard" class="pass" aria-live="polite">
       <div class="pass-head">
         <div>
+          <div class="mini">Verified access</div>
           <h3>Resource Access Pass</h3>
           <p>Registration verified successfully.</p>
         </div>
-        <img src="./doctutorials-logo.png" alt="DocTutorials logo">
+        <div class="badge"><i></i>Powered by DocTutorials</div>
       </div>
       <div class="pass-wrap">
         <div class="qr-box">
@@ -108,12 +142,11 @@
             <button id="printBtn" class="btn btn-secondary" type="button">Print Pass</button>
             <button id="againBtn" class="btn btn-secondary" type="button">Register Another</button>
           </div>
-          
+          <div class="subtle">The direct workshop resource link is not shown in the attendee interface.</div>
         </div>
       </div>
     </section>
   </div>
-  <footer class="powered"><span>Powered by</span><img src="./doctutorials-logo.png" alt="DocTutorials"></footer>
 </div>
 <script>
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbziH1yt1rA5HcCA6ssDPuDao2vgcyw2veW-LPsxzphXimgrpfIRBRqnJJ2FNgGYVWPTiw/exec';
@@ -127,20 +160,17 @@ function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 function setMsg(type,text){const m=$('msg');m.className='msg show '+type;m.textContent=text;}
 function clearMsg(){$('msg').className='msg';$('msg').textContent='';}
 function disableForm(flag){[...$('regForm').querySelectorAll('input,select,button')].forEach(el=>el.disabled=flag);}
-function jsonp(params){return new Promise((resolve,reject)=>{const cb='orthoCb_'+uuid();const url=new URL(ENDPOINT);Object.entries({...params,callback:cb,nonceR:uuid()}).forEach(([k,v])=>url.searchParams.set(k,v));const s=document.createElement('script');let t;const done=()=>{clearTimeout(t);delete window[cb];s.remove();};window[cb]=data=>{done();resolve(data);};s.onerror=()=>{done();reject(new Error('Request failed'));};t=setTimeout(()=>{done();reject(new Error('Timeout'));},15000);s.src=url.href;document.head.appendChild(s);});}
+function jsonp(params){return new Promise((resolve,reject)=>{const cb='orthoCb_'+uuid();const url=new URL(ENDPOINT);Object.entries({...params,callback:cb}).forEach(([k,v])=>url.searchParams.set(k,v));const s=document.createElement('script');let t;const done=()=>{clearTimeout(t);delete window[cb];s.remove();};window[cb]=data=>{done();resolve(data);};s.onerror=()=>{done();reject(new Error('Request failed'));};t=setTimeout(()=>{done();reject(new Error('Timeout'));},15000);s.src=url.href;document.head.appendChild(s);});}
 async function fetchInit(){if(state.init&&Date.now()-state.init.localTime<8*60*1000)return state.init;const res=await jsonp({action:'init'});if(!res||!res.ok||!res.nonce)throw new Error('Init failed');state.init={nonce:res.nonce,issuedAt:res.issuedAt,localTime:Date.now()};return state.init;}
-async function pollReceipt(id,ts){for(let i=0;i<6;i++){if(i)await new Promise(r=>setTimeout(r,1200));try{const res=await jsonp({action:'receipt',id,ts});if(res&&res.ok&&res.saved&&res.token)return res;}catch(e){}}return null;}
+async function submitRegistration(payload){return await jsonp({action:'submit',id:payload.id,timestamp:payload.timestamp,name:payload.name,college:payload.college,year:payload.year,phone:payload.phone,email:payload.email,honeypot:payload.honeypot,nonce:payload.nonce,issuedAt:payload.issuedAt,elapsedMs:String(payload.elapsedMs)});}
 function fillPass(data,token){state.current=data;state.qrUrl=`${ENDPOINT}?action=access&token=${encodeURIComponent(token)}`;$('dName').textContent=data.name;$('dCollege').textContent=data.college;$('dYear').textContent=data.year;$('dPhone').textContent=data.phone;$('dEmail').textContent=data.email;$('formCard').style.display='none';$('passCard').classList.add('show');$('passCard').scrollIntoView({behavior:'smooth',block:'start'});drawQr();}
 function drawQr(){const holder=$('qrHolder');holder.innerHTML='';state.qr=new QRCode(holder,{text:state.qrUrl,width:248,height:248,colorDark:$('qrColor').value,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
-async function submitRegistration(payload){await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)}).catch(()=>null);return pollReceipt(payload.id,payload.timestamp);}
-$('regForm').addEventListener('submit',async e=>{e.preventDefault();clearMsg();const name=$('name').value.trim();const college=$('college').value.trim();const year=$('year').value;const phone=sanitizePhone($('phone').value.trim());const email=$('email').value.trim();const website=$('website').value.trim();$('phone').value=phone;if(!name||!college||!year||!phone||!email)return setMsg('error','Please fill all required fields.');if(!YEARS.includes(year))return setMsg('error','Please select a valid residency year.');if(!validPhone(phone))return setMsg('error','Please enter a valid phone number.');if(!validEmail(email))return setMsg('error','Please enter a valid email address.');try{disableForm(true);$('submitBtn').textContent='Verifying…';setMsg('info','Checking your registration...');const init=await fetchInit();const payload={id:uuid(),timestamp:new Date().toISOString(),name,college,year,phone,email,honeypot:website,nonce:init.nonce,issuedAt:init.issuedAt,elapsedMs:Date.now()-init.localTime};const receipt=await submitRegistration(payload);if(!receipt||!receipt.saved||!receipt.token)throw new Error('No receipt');setMsg('success','Registration confirmed.');fillPass(payload,receipt.token);}catch(err){setMsg('error','Could not verify registration right now. Please try again.');state.init=null;}finally{disableForm(false);$('submitBtn').textContent='Get QR Pass';}});
+$('regForm').addEventListener('submit',async e=>{e.preventDefault();clearMsg();const name=$('name').value.trim();const college=$('college').value.trim();const year=$('year').value;const phone=sanitizePhone($('phone').value.trim());const email=$('email').value.trim();const website=$('website').value.trim();$('phone').value=phone;if(!name||!college||!year||!phone||!email)return setMsg('error','Please fill all required fields.');if(!YEARS.includes(year))return setMsg('error','Please select a valid residency year.');if(!validPhone(phone))return setMsg('error','Please enter a valid phone number.');if(!validEmail(email))return setMsg('error','Please enter a valid email address.');try{disableForm(true);$('submitBtn').textContent='Verifying...';setMsg('info','Checking your registration...');const init=await fetchInit();const payload={id:uuid(),timestamp:new Date().toISOString(),name,college,year,phone,email,honeypot:website,nonce:init.nonce,issuedAt:init.issuedAt,elapsedMs:Date.now()-init.localTime};const res=await submitRegistration(payload);if(!res||!res.ok||!res.saved||!res.token)throw new Error(res&&res.error?res.error:'No receipt');setMsg('success','Registration confirmed.');fillPass(payload,res.token);}catch(err){setMsg('error', err && err.message ? err.message : 'Could not verify registration right now. Please try again.');state.init=null;}finally{disableForm(false);$('submitBtn').textContent='Get QR Pass';}});
 $('qrColor').addEventListener('input',()=>{if(state.qrUrl)drawQr();});
 $('downloadBtn').addEventListener('click',()=>{const c=$('qrHolder').querySelector('canvas');if(!c)return;const out=document.createElement('canvas');const pad=34;const label=60;out.width=c.width+pad*2;out.height=c.height+pad*2+label;const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);ctx.drawImage(c,pad,pad);ctx.fillStyle='#1a2864';ctx.font='bold 22px Arial';ctx.textAlign='center';ctx.fillText('Ortho Workshop',out.width/2,out.height-28);ctx.fillStyle='#607196';ctx.font='16px Arial';ctx.fillText((state.current?.name||'Attendee'),out.width/2,out.height-8);const a=document.createElement('a');a.href=out.toDataURL('image/png');a.download=((state.current?.name||'attendee').replace(/[^a-z0-9]+/ig,'-').replace(/^-|-$/g,'')||'attendee')+'-qr.png';a.click();});
 $('printBtn').addEventListener('click',()=>window.print());
-$('againBtn').addEventListener('click',()=>{$('regForm').reset();$('passCard').classList.remove('show');$('formCard').style.display='';$('qrHolder').innerHTML='';state.init=null;state.qrUrl='';state.current=null;clearMsg();syncFields();window.scrollTo({top:0,behavior:'smooth'});});
-function syncFields(){document.querySelectorAll('.field').forEach(f=>{const input=f.querySelector('input,select');const active=document.activeElement===input;const filled=!!(input&&input.value);f.classList.toggle('active',active);f.classList.toggle('filled',filled);});}
-document.querySelectorAll('.field input,.field select').forEach(el=>{el.addEventListener('focus',syncFields);el.addEventListener('blur',syncFields);el.addEventListener('input',syncFields);el.addEventListener('change',syncFields);});
-syncFields(); fetchInit().catch(()=>null);
+$('againBtn').addEventListener('click',()=>{$('regForm').reset();$('passCard').classList.remove('show');$('formCard').style.display='';$('qrHolder').innerHTML='';state.init=null;state.qrUrl='';state.current=null;clearMsg();window.scrollTo({top:0,behavior:'smooth'});});
+fetchInit().catch(()=>null);
 </script>
 </body>
 </html>
