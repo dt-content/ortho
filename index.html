@@ -183,7 +183,7 @@ async function submitRegistration(payload){
   for(let i=0;i<5;i++){if(i)await sleep(1500);try {const r=await receipt();if(r?.ok&&r.saved&&r.token)return r;}catch(e){}}
   throw Error('Registration could not be confirmed. Retry with the same details, or contact the organizer.');
 }
-function fillPass(data,token){state.current=data;state.qrUrl=`${ENDPOINT}?action=access&token=${encodeURIComponent(token)}`;$('dName').textContent=data.name;$('dCollege').textContent=data.college;$('dYear').textContent=data.year;$('dPhone').textContent=data.phone;$('dEmail').textContent=data.email;$('formCard').style.display='none';$('passCard').classList.add('show');$('passCard').scrollIntoView({behavior:'smooth',block:'start'});drawQr();}
+function fillPass(data,token){state.current=data;state.qrUrl=token;$('dName').textContent=data.name;$('dCollege').textContent=data.college;$('dYear').textContent=data.year;$('dPhone').textContent=data.phone;$('dEmail').textContent=data.email;$('formCard').style.display='none';$('passCard').classList.add('show');$('passCard').scrollIntoView({behavior:'smooth',block:'start'});drawQr();}
 function drawQr(){const holder=$('qrHolder');holder.innerHTML='';state.qr=new QRCode(holder,{text:state.qrUrl,width:248,height:248,colorDark:$('qrColor').value,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});}
 $('regForm').addEventListener('submit',async e=>{
   e.preventDefault();if(state.submitting)return;clearMsg();
@@ -198,7 +198,7 @@ $('regForm').addEventListener('submit',async e=>{
   if(!state.pending||state.pending.key!==key)state.pending={key,payload:{id:uuid(),timestamp:new Date().toISOString(),...values}};
   const payload=state.pending.payload;
   try {state.submitting=true;disableForm(true);$('submitBtn').textContent='Verifying…';setMsg('info','Checking your registration…');
-    const res=await submitRegistration(payload);fillPass(payload,res.token);state.pending=null;clearMsg();
+    const res=await submitRegistration(payload);if(!res.resourceUrl)throw Error("Resource link unavailable");fillPass(payload,res.resourceUrl);state.pending=null;clearMsg();
   }catch(err){setMsg('error',err.message||'Registration could not be confirmed.');state.init=null;}finally{state.submitting=false;disableForm(false);$('submitBtn').textContent='Get QR Pass';}
 });
 $('qrColor').addEventListener('input',()=>{if(state.qrUrl)drawQr();});
