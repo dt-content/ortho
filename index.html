@@ -1280,7 +1280,7 @@ const APPS_SCRIPT="const SPREADSHEET_ID = '1ZIMK3eq0qZ8pFOR7dHX1jAdBNDGzXHXBc6I0
 const organizerView=new URLSearchParams(location.search).get('organizer')==='1';
 document.documentElement.classList.toggle('organizer-view',organizerView);
 const $=id=>document.getElementById(id), RECORD_KEY='ortho.records.v1', ENDPOINT_KEY='ortho.endpoint.v1';
-const DEFAULT_ENDPOINT=''; // Optional: set to the existing deployed Apps Script /exec URL for all attendees.
+const DEFAULT_ENDPOINT='https://script.google.com/macros/s/AKfycbziH1yt1rA5HcCA6ssDPuDao2vgcyw2veW-LPsxzphXimgrpfIRBRqnJJ2FNgGYVWPTiw/exec'; // Optional: set to the existing deployed Apps Script /exec URL for all attendees.
 if(organizerView){$('organizerActions').hidden=false;$('sampleBtn').hidden=false;$('connectionText').hidden=false;}
 const RESOURCE='https://drive.google.com/drive/folders/1meKT02d1eBxjqxCrFWrNLrbl3A8CPAqr?usp=sharing';
 const cols=[['Timestamp','timestamp'],['Name','name'],['College','college'],['Year of Residency','year'],['Phone Number','phone'],['Email ID','email']];
