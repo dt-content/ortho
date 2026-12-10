@@ -33,29 +33,88 @@ body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-eve
 .pass-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px} .subtle{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.55}
 @media (max-width:760px){.shell{padding:18px 12px 28px}.top{flex-direction:column;align-items:flex-start}.brand img{width:118px}.card,.pass{padding:22px 18px}.row,.detail-grid,.pass-wrap{grid-template-columns:1fr}.actions,.pass-actions{flex-direction:column;align-items:stretch}.btn{width:100%}.pass-head{flex-direction:column;align-items:flex-start}}
 @media print{body{background:#fff}.top,.card{display:none!important}.shell{padding:0}.pass{display:block!important;box-shadow:none;border:1px solid #ccc;background:#fff}.pass-actions,.subtle{display:none!important}}
-</style>
+
+    .form-brand {
+        text-align:center;
+        margin-bottom:26px;
+    }
+    .form-brand img {
+        width:145px;
+        height:auto;
+        display:block;
+        margin:0 auto 18px;
+    }
+    .form-brand h1 {
+        font-size:32px;
+        color:#1a2864;
+        margin:0 0 8px;
+    }
+    .form-brand p {
+        font-size:13px;
+        color:#63759b;
+        margin:0;
+    }
+    .shell {
+        display:flex;
+        flex-direction:column;
+        min-height:100vh;
+    }
+    .stage {
+        width:100%;
+        flex:1;
+    }
+    .page-support {
+        text-align:center;
+        margin:18px auto 0;
+        color:#63759b;
+        font-size:11px;
+    }
+    .helpline {
+        display:inline-flex;
+        align-items:center;
+        gap:10px;
+        padding:8px 14px;
+        border:1px solid #d9e5fb;
+        background:rgba(255,255,255,.85);
+        border-radius:12px;
+        text-decoration:none;
+        color:#1a2864;
+        text-align:left;
+        box-shadow:0 4px 16px #17255208;
+    }
+    .helpline svg {
+        color:#2f6fff;
+    }
+    .helpline small {
+        display:block;
+        font-size:10px;
+        color:#63759b;
+    }
+    .helpline strong {
+        display:block;
+        font-size:14px;
+        font-weight:600;
+    }
+    .page-support p {
+        margin-top:10px;
+    }
+    @media print {
+        .page-support {display:none!important}
+    }
+    </style>
 </head>
 <body>
 <svg class="ortho-decor" width="160" height="160" viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M63 24c12 0 22 10 22 22v16l15 15c4 4 4 10 0 14l-8 8 19 19c7 7 7 18 0 25s-18 7-25 0L67 124l-8 8c-4 4-10 4-14 0L30 117V101c0-12 10-22 22-22h16l15-15c4-4 10-4 14 0l8 8 19-19c7-7 18-7 25 0s7 18 0 25l-19 19 8 8c4 4 4 10 0 14l-15 15H107c-12 0-22-10-22-22V96L70 81c-4-4-4-10 0-14l8-8-19-19c-7-7-7-18 0-25 4-4 9-6 14-6Z" stroke="#2f6fff" stroke-width="6" stroke-linejoin="round"/><path d="M63 46v28M49 60h28" stroke="#13bfd4" stroke-width="8" stroke-linecap="round"/></svg>
 <svg class="ortho-decor2" width="130" height="130" viewBox="0 0 130 130" fill="none" aria-hidden="true"><rect x="18" y="18" width="94" height="94" rx="24" stroke="#2f6fff" stroke-width="5"/><path d="M65 36v58M36 65h58" stroke="#13bfd4" stroke-width="7" stroke-linecap="round"/></svg>
 <div class="shell">
-  <div class="top">
-    <div class="brand">
-      <img src="./doctutorials-logo.png" alt="DocTutorials logo">
-      <div>
-        <h1>Ortho Workshop</h1>
-        <p>Minimal verified registration with QR access.</p>
-      </div>
-    </div>
-    <div class="badge"><i></i>Verified QR unlock</div>
-  </div>
   <div class="stage">
     <section class="card" id="formCard">
-      <div class="eyebrow">Orthopaedics Workshop</div>
-      <h2>Get your QR pass</h2>
-      <p class="lead">Complete the short form below. Your QR pass appears only after successful registration confirmation.</p>
-      <div class="flow"><span>Register</span><span>Verify</span><span>Access</span></div>
-      <form id="regForm" novalidate>
+      <div class="form-brand">
+        <img src="./doctutorials-logo.png" alt="DocTutorials">
+        <h1>Ortho Workshop</h1>
+        <p>Minimal verified registration with QR access.</p>
+        </div>
+        <form id="regForm" novalidate>
         <div class="form-grid">
           <div class="field">
             <label for="name">Full Name *</label>
@@ -109,7 +168,7 @@ body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-eve
           <div id="msg" class="msg" aria-live="polite"></div>
         </div>
       </form>
-      <div class="footer-note">Powered by <strong>DocTutorials</strong></div>
+      
     </section>
 
     <section id="passCard" class="pass" aria-live="polite">
@@ -147,7 +206,21 @@ body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-eve
       </div>
     </section>
   </div>
-</div>
+
+    <footer class="page-support">
+        <a class="helpline" href="tel:+917097634567">
+            <svg width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 15v-3a9 9 0 0 1 18 0v3M3 13h4v7H3zM17 13h4v7h-4z"/>
+            </svg>
+            <span>
+                <small>Helpline</small>
+                <strong>70976 34567</strong>
+            </span>
+        </a>
+        <p>Powered by <strong>DocTutorials</strong></p>
+    </footer>
+    </div>
 <script>
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbziH1yt1rA5HcCA6ssDPuDao2vgcyw2veW-LPsxzphXimgrpfIRBRqnJJ2FNgGYVWPTiw/exec';
 const YEARS = ['1st Year (JR1)','2nd Year (JR2)','3rd Year (JR3)','Senior Resident (SR)','Intern / Other'];
